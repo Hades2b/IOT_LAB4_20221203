@@ -34,7 +34,7 @@ import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
-public class PlatosFragment extends Fragment implements SensorEventListener {
+public class PlatosFragment extends Fragment {
 
     private RecyclerView recyclerView;
     private EditText etSearchIngredient;
@@ -128,7 +128,6 @@ public class PlatosFragment extends Fragment implements SensorEventListener {
             @Override
             public void onFailure(Call<PlatosResponse> call, Throwable t) {
                 Toast.makeText(getContext(), "Error de red: " + t.getMessage(), Toast.LENGTH_SHORT).show();
-                Log.e("PlatosFragment", "onFailure", t);
             }
         });
     }
@@ -148,62 +147,5 @@ public class PlatosFragment extends Fragment implements SensorEventListener {
             Toast.makeText(getContext(), "No se encontraron platos", Toast.LENGTH_SHORT).show();
             recyclerView.setAdapter(null);
         }
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        if (accelerometer != null) {
-            sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_NORMAL);
-        }
-    }
-
-    @Override
-    public void onPause() {
-        super.onPause();
-        if (sensorManager != null) {
-            sensorManager.unregisterListener(this);
-        }
-    }
-
-    @Override
-    public void onSensorChanged(SensorEvent event) {
-        if (event.sensor.getType() == Sensor.TYPE_ACCELEROMETER) {
-            float x = event.values[0];
-            float y = event.values[1];
-            float z = event.values[2];
-
-            if (isFirstRead) {
-                lastX = x;
-                lastY = y;
-                lastZ = z;
-                isFirstRead = false;
-                return;
-            }
-
-            // Calculate acceleration delta
-            float deltaX = Math.abs(x - lastX);
-            float deltaY = Math.abs(y - lastY);
-            float deltaZ = Math.abs(z - lastZ);
-            
-            float acceleration = (float) Math.sqrt(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
-
-            if (acceleration > 4.0f) {
-                if (!categoryName.isEmpty()) {
-                    cargarPlatosPorCategoria(categoryName);
-                    Toast.makeText(getContext(), "Agitación detectada. Recargando platos...", Toast.LENGTH_SHORT).show();
-                }
-                isFirstRead = true; // reset to avoid continuous triggering right away
-            }
-
-            lastX = x;
-            lastY = y;
-            lastZ = z;
-        }
-    }
-
-    @Override
-    public void onAccuracyChanged(Sensor sensor, int accuracy) {
-        // Not needed
     }
 }
