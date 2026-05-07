@@ -18,9 +18,15 @@ import java.util.List;
 public class CategoriasAdapter extends RecyclerView.Adapter<CategoriasAdapter.CategoriaViewHolder> {
 
     private List<Categoria> categorias;
+    private OnItemClickListener listener;
 
-    public CategoriasAdapter(List<Categoria> categorias) {
+    public interface OnItemClickListener {
+        void onItemClick(Categoria categoria);
+    }
+
+    public CategoriasAdapter(List<Categoria> categorias, OnItemClickListener listener) {
         this.categorias = categorias;
+        this.listener = listener;
     }
 
     @NonNull
@@ -39,6 +45,12 @@ public class CategoriasAdapter extends RecyclerView.Adapter<CategoriasAdapter.Ca
         Glide.with(holder.itemView.getContext())
                 .load(categoria.getStrCategoryThumb())
                 .into(holder.ivImagen);
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onItemClick(categoria);
+            }
+        });
     }
 
     @Override

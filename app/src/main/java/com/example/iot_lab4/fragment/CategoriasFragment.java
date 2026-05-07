@@ -10,13 +10,14 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.iot_lab4.R;
 import com.example.iot_lab4.entity.Categoria;
 import com.example.iot_lab4.entity.CategoriasResponse;
-import com.example.iot_lab4.retrofitHelpers.PlatosService;
+import com.example.iot_lab4.retrofitHelpers.MealDBService;
 
 import java.util.List;
 
@@ -30,7 +31,7 @@ public class CategoriasFragment extends Fragment {
 
     private RecyclerView recyclerView;
 
-    PlatosService platosService;
+    MealDBService mealDBService;
 
 
     public CategoriasFragment() {
@@ -54,23 +55,29 @@ public class CategoriasFragment extends Fragment {
     }
 
     public void createRetrofitService() {
-        platosService = new Retrofit.Builder()
+        mealDBService = new Retrofit.Builder()
                 .baseUrl("https://www.themealdb.com/api/json/v1/1/")
                 .addConverterFactory(GsonConverterFactory.create())
                 .build()
-                .create(PlatosService.class);
+                .create(MealDBService.class);
     }
 
     private void cargarCategorias() {
         createRetrofitService();
 
-        platosService.getCategories().enqueue(new Callback<CategoriasResponse>() {
+        mealDBService.getCategories().enqueue(new Callback<CategoriasResponse>() {
             @Override
             public void onResponse(Call<CategoriasResponse> call, Response<CategoriasResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     List<Categoria> listaCategorias = response.body().getCategories();
 
-                    CategoriasAdapter adapter = new CategoriasAdapter(listaCategorias);
+                    CategoriasAdapter adapter = new CategoriasAdapter(listaCategorias, categoria -> {
+                        Bundle bundle = new Bundle();
+                        bundle.putString("categoryName", categoria.getStrCategory());
+                        if (getView() != null) {
+                            Navigation.findNavController(getView()).navigate(R.id.platosFragment, bundle);
+                        }
+                    });
                     recyclerView.setAdapter(adapter);
                 } else {
                     Toast.makeText(getContext(), "Error al obtener categorías", Toast.LENGTH_SHORT).show();
