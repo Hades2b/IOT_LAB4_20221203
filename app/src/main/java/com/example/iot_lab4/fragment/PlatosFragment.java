@@ -102,6 +102,7 @@ public class PlatosFragment extends Fragment implements SensorEventListener {
     }
 
     private void cargarPlatosPorCategoria(String category) {
+        Log.e("PlatosFragment", "Busqueda por categoria: " + category);
         mealDBService.getMealsByCategory(category).enqueue(new Callback<PlatosResponse>() {
             @Override
             public void onResponse(Call<PlatosResponse> call, Response<PlatosResponse> response) {
@@ -117,6 +118,7 @@ public class PlatosFragment extends Fragment implements SensorEventListener {
     }
 
     private void cargarPlatosPorIngrediente(String ingredient) {
+        Log.e("PlatosFragment", "Busqueda por Ingrediente: " + ingredient);
         mealDBService.getMealsByIngredient(ingredient).enqueue(new Callback<PlatosResponse>() {
             @Override
             public void onResponse(Call<PlatosResponse> call, Response<PlatosResponse> response) {
@@ -136,7 +138,7 @@ public class PlatosFragment extends Fragment implements SensorEventListener {
             List<Plato> listaPlatos = response.body().getMeals();
             PlatosAdapter adapter = new PlatosAdapter(listaPlatos, plato -> {
                 Bundle bundle = new Bundle();
-                bundle.putInt("mealId", plato.getIdMeal());
+                bundle.putString("mealId", String.valueOf(plato.getIdMeal()));
                 if (getView() != null) {
                     Navigation.findNavController(getView()).navigate(R.id.recetasFragment, bundle);
                 }

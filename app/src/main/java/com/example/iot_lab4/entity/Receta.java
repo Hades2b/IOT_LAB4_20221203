@@ -4,91 +4,78 @@ import java.io.Serializable;
 
 public class Receta implements Serializable {
 
-    private int idPlato;
-    private String nombrePlato;
-    private String nombreCat;
-    private String area;
+    private String idMeal;
+    private String strMeal;
+    private String strCategory;
+    private String strArea;
 
-    private String instrucciones;
+    private String strInstructions;
 
-    private String ingrediente1;
-    private String ingrediente2;
-    private String ingrediente3;
+    private String strIngredient1;
+    private String strIngredient2;
+    private String strIngredient3;
 
-
-    public Receta(int idPlato, String nombrePlato, String nombreCat, String area, String instrucciones, String ingrediente1, String ingrediente2, String ingrediente3) {
-        this.idPlato = idPlato;
-        this.nombrePlato = nombrePlato;
-        this.nombreCat = nombreCat;
-        this.area = area;
-        this.instrucciones = instrucciones;
-        this.ingrediente1 = ingrediente1;
-        this.ingrediente2 = ingrediente2;
-        this.ingrediente3 = ingrediente3;
+    public String getIdMeal() {
+        return idMeal;
     }
 
-
-    public int getIdPlato() {
-        return idPlato;
+    public void setIdMeal(String idMeal) {
+        this.idMeal = idMeal;
     }
 
-    public void setIdPlato(int idPlato) {
-        this.idPlato = idPlato;
+    public String getStrMeal() {
+        return strMeal;
     }
 
-    public String getNombrePlato() {
-        return nombrePlato;
+    public void setStrMeal(String strMeal) {
+        this.strMeal = strMeal;
     }
 
-    public void setNombrePlato(String nombrePlato) {
-        this.nombrePlato = nombrePlato;
+    public String getStrCategory() {
+        return strCategory;
     }
 
-    public String getNombreCat() {
-        return nombreCat;
+    public void setStrCategory(String strCategory) {
+        this.strCategory = strCategory;
     }
 
-    public void setNombreCat(String nombreCat) {
-        this.nombreCat = nombreCat;
+    public String getStrArea() {
+        return strArea;
     }
 
-    public String getArea() {
-        return area;
+    public void setStrArea(String strArea) {
+        this.strArea = strArea;
     }
 
-    public void setArea(String area) {
-        this.area = area;
+    public String getStrInstructions() {
+        return strInstructions;
     }
 
-    public String getInstrucciones() {
-        return instrucciones;
+    public void setStrInstructions(String strInstructions) {
+        this.strInstructions = strInstructions;
     }
 
-    public void setInstrucciones(String instrucciones) {
-        this.instrucciones = instrucciones;
+    public String getStrIngredient1() {
+        return strIngredient1;
     }
 
-    public String getIngrediente1() {
-        return ingrediente1;
+    public void setStrIngredient1(String strIngredient1) {
+        this.strIngredient1 = strIngredient1;
     }
 
-    public void setIngrediente1(String ingrediente1) {
-        this.ingrediente1 = ingrediente1;
+    public String getStrIngredient2() {
+        return strIngredient2;
     }
 
-    public String getIngrediente2() {
-        return ingrediente2;
+    public void setStrIngredient2(String strIngredient2) {
+        this.strIngredient2 = strIngredient2;
     }
 
-    public void setIngrediente2(String ingrediente2) {
-        this.ingrediente2 = ingrediente2;
+    public String getStrIngredient3() {
+        return strIngredient3;
     }
 
-    public String getIngrediente3() {
-        return ingrediente3;
-    }
-
-    public void setIngrediente3(String ingrediente3) {
-        this.ingrediente3 = ingrediente3;
+    public void setStrIngredient3(String strIngredient3) {
+        this.strIngredient3 = strIngredient3;
     }
 }

@@ -89,7 +89,6 @@ public class CategoriasFragment extends Fragment {
             public void onFailure(Call<CategoriasResponse> call, Throwable t) {
                 Toast.makeText(getContext(), "Algo pasó: " + t.getMessage(), Toast.LENGTH_SHORT).show();
                 Log.e("CategoriasFragment", "onFailure", t);
-                t.printStackTrace();
             }
         });
     }

@@ -25,17 +25,14 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         btnIngresar = findViewById(R.id.btnIngresar);
-        btnIngresar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (verificarConexionInternet()) {
-                    Intent intent = new Intent(MainActivity.this, AppActivity.class);
-                    startActivity(intent);
-                } else {
-                    mostrarAlerta();
-                }
-
+        btnIngresar.setOnClickListener(view -> {
+            if (verificarConexionInternet()) {
+                Intent intent = new Intent(MainActivity.this, AppActivity.class);
+                startActivity(intent);
+            } else {
+                mostrarAlerta();
             }
+
         });
 
 
