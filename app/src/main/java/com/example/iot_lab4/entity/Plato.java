@@ -4,54 +4,31 @@ import java.io.Serializable;
 
 public class Plato implements Serializable {
 
-    private int id;
-    private String nombre;
-    private String imagen;
-    private String area;
-    private String pais;
+    private int idMeal;
+    private String strMeal;
+    private String strMealThumb;
 
-
-    public Plato(int id, String nombre, String imagen, String area, String pais) {
-        this.id = id;
-        this.nombre = nombre;
-        this.imagen = imagen;
-        this.area = area;
-        this.pais = pais;
+    public int getIdMeal() {
+        return idMeal;
     }
 
-
-    public int getId() {
-        return id;
-    }
-    public void setId(int id) {
-        this.id = id;
+    public void setIdMeal(int idMeal) {
+        this.idMeal = idMeal;
     }
 
-    public String getNombre() {
-        return nombre;
-    }
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public String getStrMeal() {
+        return strMeal;
     }
 
-    public String getImagen() {
-        return imagen;
-    }
-    public void setImagen(String imagen) {
-        this.imagen = imagen;
+    public void setStrMeal(String strMeal) {
+        this.strMeal = strMeal;
     }
 
-    public String getArea() {
-        return area;
-    }
-    public void setArea(String area) {
-        this.area = area;
+    public String getStrMealThumb() {
+        return strMealThumb;
     }
 
-    public String getPais() {
-        return pais;
-    }
-    public void setPais(String pais) {
-        this.pais = pais;
+    public void setStrMealThumb(String strMealThumb) {
+        this.strMealThumb = strMealThumb;
     }
 }
